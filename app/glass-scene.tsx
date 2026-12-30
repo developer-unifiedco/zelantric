@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
 import { MathUtils, SRGBColorSpace, type Texture, TextureLoader, Vector2 } from "three";
 import { advance, createMotion, entrance, prints } from "./fan";
+import { prepareIntro } from "./intro";
 import { createWheel } from "./wheel-scene";
-import { composePrint } from "./card-print";
 
 export default function GlassScene() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -22,30 +22,31 @@ export default function GlassScene() {
     const main = hero.parentElement!;
     const small = matchMedia("(max-width: 800px), (max-aspect-ratio: 1/1)");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const context = canvas.getContext("webgl2", { alpha: false, antialias: true });
-    if (!context) {
-      canvas.dataset.phase = "still";
-      return;
-    }
-
     const state = createMotion();
     const pointer = new Vector2();
     let pointing = false;
+    let overCard = false;
     let frozen = false;
     let visible = true;
     let wheel: ReturnType<typeof createWheel> | undefined;
     let stopped = false;
     let frame = 0;
-    const firstLetter = hero.querySelector("h1 span span")?.getAnimations()[0];
-    let previous: number | undefined = Number(firstLetter?.startTime) ||
-      performance.getEntriesByName("first-contentful-paint")[0]?.startTime || performance.now();
+    let previous: number | undefined;
     let travel = 0;
+    const intro = prepareIntro(reduced, resume);
+    const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
+    if (!context) {
+      canvas.dataset.phase = "still";
+      intro?.ready();
+      return () => intro?.dispose();
+    }
 
     function fallback() {
       if (stopped) return;
       stopped = true;
       cancelAnimationFrame(frame);
       canvas.dataset.phase = "still";
+      intro?.ready();
     }
 
     function requestDraw() {
@@ -59,12 +60,16 @@ export default function GlassScene() {
       if (!wheel || stopped) return;
       const delta = previous === undefined ? 0 : Math.max(0, now - previous) / 1000;
       previous = now;
+      const hover = pointing && !reduced.matches && !frozen ? wheel.hit(pointer) : -1;
+      if (overCard !== (hover >= 0)) {
+        overCard = hover >= 0;
+        canvas.toggleAttribute("data-hovering", overCard);
+      }
       if (reduced.matches) {
         Object.assign(state, createMotion(), { elapsed: entrance });
       } else {
         const progress = MathUtils.clamp(window.scrollY / travel, 0, 1);
-        const hover = pointing ? wheel.hit(pointer) : -1;
-        if (!frozen) advance(state, delta, progress, hover);
+        if (!frozen && !intro?.pending) advance(state, delta, progress, hover);
       }
       try {
         wheel.draw(state);
@@ -73,8 +78,11 @@ export default function GlassScene() {
         fallback();
         return;
       }
-      if (canvas.dataset.phase !== "live") canvas.dataset.phase = "live";
-      if (!reduced.matches && !frozen) requestDraw();
+      if (canvas.dataset.phase !== "live") {
+        canvas.dataset.phase = "live";
+        intro?.ready();
+      }
+      if (!reduced.matches && !frozen && !intro?.pending) requestDraw();
     }
 
     function resize() {
@@ -107,10 +115,11 @@ export default function GlassScene() {
     const loader = new TextureLoader();
     let loaded = 0;
     const textures = prints.map(id => {
-      const texture: Texture = loader.load(`/hero/cards/${id}.webp`, (source) => {
+      const texture: Texture = loader.load(`/hero/cards/${id}.webp`, () => {
         if (stopped) return;
-        texture.image = composePrint(id, source.image);
-        if (++loaded !== prints.length) return;
+        loaded += 1;
+        intro?.progress(loaded / prints.length);
+        if (loaded !== prints.length) return;
         try {
           wheel = createWheel(canvas, context, textures);
           resize();
@@ -145,6 +154,7 @@ export default function GlassScene() {
     small.addEventListener("change", resize);
     return () => {
       stopped = true;
+      intro?.dispose();
       observer.disconnect();
       visibility.disconnect();
       cancelAnimationFrame(frame);
@@ -163,7 +173,7 @@ export default function GlassScene() {
     <>
       <canvas ref={ref} className="fan" data-phase="loading" aria-hidden="true" />
       <div className="wheel-caption">
-        <span className="sr-only">Zelantric brand concepts</span>
+        <span className="sr-only">Zelantric business development and consultancy</span>
         <button
           type="button"
           aria-label={paused ? "Resume animation" : "Pause animation"}

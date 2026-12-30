@@ -2,12 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const display = localFont({
-  src: "./fonts/serif.woff2",
-  variable: "--font-display",
-  weight: "400",
-});
-
 const sans = localFont({
   src: "./fonts/onest.woff2",
   variable: "--font-sans",
@@ -20,6 +14,12 @@ const mono = localFont({
   weight: "400",
 });
 
+const wordmark = localFont({
+  src: "./fonts/serif.woff2",
+  variable: "--font-wordmark",
+  weight: "400",
+});
+
 export const metadata: Metadata = {
   title: "Zelantric | Crafted with Purpose",
   description:
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${wordmark.variable}`}>
       <body>{children}</body>
     </html>
   );

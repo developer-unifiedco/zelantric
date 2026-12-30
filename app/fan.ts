@@ -4,14 +4,15 @@ const { clamp, damp, degToRad, euclideanModulo, smoothstep } = MathUtils;
 
 // Slot zero is the leftmost print at rest. Extra prints circulate behind the aperture.
 export const prints = [
-  1, 13, 2, 3, 4, 8, 6, 7, 14, 9, 10, 11, 12, 5, 15, 16,
-  "concept-tableware", "concept-cafe", "concept-coffee", "concept-shopping",
-  "concept-textiles", "concept-boutique", "concept-fragrance", "concept-identity",
+  "lindenhof", "trail", "heidmeier", "polar", "automotive", "praxis",
+  "residence", "hospitality", "advisory", "pinzutu", "aviation", "anthea",
+  "polago", "singer", "halftime", "castello", "haidar", "seventi",
+  "refugium", "confer", "kaleo", "calveo", "stillpoint", "meridian",
 ];
 
 export const entrance = 3;
 // Spread the mobile selection across the same original collection.
-const mobileOrder = [0, 2, 4, 6, 8, 9, 11, 13, 15, 1, 3, 5, 7, 10, 12, 14];
+const mobileOrder = [0, 2, 4, 6, 7, 8, 9, 13, 15, 1, 3, 5, 11, 10, 12, 14];
 
 export function createMotion() {
   return {

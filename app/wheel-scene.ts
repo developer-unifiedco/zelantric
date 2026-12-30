@@ -61,7 +61,7 @@ function studio(renderer: THREE.WebGLRenderer) {
 export function createWheel(canvas: HTMLCanvasElement, context: WebGL2RenderingContext,
   textures: THREE.Texture[]) {
   const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true });
-  renderer.setClearColor(0x0e0c10);
+  renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene();
@@ -77,7 +77,7 @@ export function createWheel(canvas: HTMLCanvasElement, context: WebGL2RenderingC
   key.shadow.bias = -0.0002;
   key.shadow.normalBias = 0.0015;
   key.shadow.radius = 3.5;
-  const rim = new THREE.DirectionalLight(0xd6d8ff, 2.5);
+  const rim = new THREE.DirectionalLight(0xd6d8ff, 2.1);
   rim.position.set(-4, 3, 1);
   scene.add(key, rim, new THREE.HemisphereLight(0xe1edff, 0x958c99, 0.8));
 
@@ -90,7 +90,7 @@ export function createWheel(canvas: HTMLCanvasElement, context: WebGL2RenderingC
       roughness: 0.5, envMap: environment.texture, envMapIntensity: 0.72,
     });
     const edge = new THREE.MeshPhysicalMaterial({
-      color: 0x827e80, metalness: 0.81, roughness: 0.21, clearcoat: 1,
+      color: 0xc79160, metalness: 0.81, roughness: 0.21, clearcoat: 1,
       clearcoatRoughness: 0.17, envMap: environment.texture, envMapIntensity: 1.45,
     });
     const card = new THREE.Mesh(geometry, [face, edge]);

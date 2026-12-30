@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 export function Brand() {
   return <a className="brand" href="#top" aria-label="Zelantric home">
-    <Image src="/zelantric.svg" alt="" width={32} height={32} priority />Zelantric
+    <span className="brand-mark" aria-hidden="true" />
+    <span className="brand-name">Zelantric</span>
   </a>;
 }
 

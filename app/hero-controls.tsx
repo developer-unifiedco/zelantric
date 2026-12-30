@@ -8,30 +8,44 @@ import { Action, Brand } from "./shared";
 function usePageMotion() {
   useEffect(() => {
     const root = document.documentElement;
+    const masthead = document.querySelector("header")!;
     const track = document.querySelector<HTMLElement>(".hero-track")!;
     const quote = document.querySelector<HTMLElement>(".statement")!;
     const letters = [...quote.querySelectorAll("i")];
     const photo = document.querySelector<HTMLElement>(".feature-photo")!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const clamp = (n: number) => Math.min(1, Math.max(0, n));
+    function smoothStep(value: number) {
+      const t = clamp(value);
+      return t * t * (3 - 2 * t);
+    }
     let frame = 0;
+    let lastProgress = -1;
     const update = () => {
       frame = 0;
       const height = window.innerHeight;
       const edge = track.getBoundingClientRect().bottom;
       const top = quote.getBoundingClientRect().top;
       const rect = photo.parentElement!.getBoundingClientRect();
-      root.toggleAttribute("data-day", edge <= height * (reduced.matches ? 0.08 : 0.35));
-      track.style.setProperty("--dawn", reduced.matches ? "0" : String(clamp(1 - edge / height)));
+      const headerHeight = masthead.offsetHeight;
+      // Crossfade the deck as it releases, in either scroll direction.
+      const daylight = smoothStep((1 - edge / height) / 0.68);
+      root.toggleAttribute("data-day", reduced.matches ? edge <= headerHeight : daylight > 0.83);
+      const dawn = reduced.matches ? "0" : daylight.toFixed(3);
+      if (track.style.getPropertyValue("--dawn") !== dawn) track.style.setProperty("--dawn", dawn);
       const progress = reduced.matches ? 1 : clamp((0.9 - top / height) / 0.6);
-      const span = Math.min(0.35, 60 / letters.length);
-      for (let i = 0; i < letters.length; i++) {
-        const start = i / letters.length;
-        const opacity = (0.15 + 0.85 * clamp((progress - start) / Math.min(span, 1 - start))).toFixed(2);
-        if (letters[i].style.opacity !== opacity) letters[i].style.opacity = opacity;
+      if (progress !== lastProgress) {
+        lastProgress = progress;
+        const span = 0.42;
+        for (let i = 0; i < letters.length; i++) {
+          const start = (1 - span) * i / (letters.length - 1);
+          const opacity = (0.28 + 0.72 * smoothStep((progress - start) / span)).toFixed(2);
+          if (letters[i].style.opacity !== opacity) letters[i].style.opacity = opacity;
+        }
       }
-      const offset = clamp((height - rect.top) / (height + rect.height));
-      photo.style.translate = reduced.matches ? "none" : "0 " + (14 * offset - 7) + "%";
+      const offset = smoothStep((height - rect.top) / (height + rect.height));
+      const translate = reduced.matches ? "none" : "0 " + (12 * offset - 6).toFixed(3) + "%";
+      if (photo.style.translate !== translate) photo.style.translate = translate;
     };
     function requestUpdate() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -43,13 +57,13 @@ function usePageMotion() {
           observer.unobserve(entry.target);
         }
       }
-    }, { rootMargin: "0px 0px -4%" });
-    document.querySelectorAll("[data-rise], [data-reveal]").forEach(node => {
-      if (node.getBoundingClientRect().top > window.innerHeight) {
-        node.setAttribute("data-hidden", "");
-        observer.observe(node);
-      }
-    });
+    }, { rootMargin: "0px 0px -3% 0px" });
+    const pending = [...document.querySelectorAll("[data-rise], [data-reveal]")]
+      .filter(node => node.getBoundingClientRect().top > window.innerHeight);
+    for (const node of pending) {
+      node.setAttribute("data-hidden", "");
+      observer.observe(node);
+    }
     const resize = new ResizeObserver(requestUpdate);
     resize.observe(document.body);
     update();
@@ -133,7 +147,7 @@ export default function Header() {
         {links.map(([label, id]) => <a key={id} href={"#" + id}>{label}</a>)}
       </nav>
       <div className="tools">
-        <button className="icon-button" aria-label="Dark mode below the hero" aria-pressed={dark}
+        <button className="icon-button" aria-label="Dark mode" aria-pressed={dark}
           onClick={() => {
             document.documentElement.toggleAttribute("data-dark", !dark);
             setDark(!dark);

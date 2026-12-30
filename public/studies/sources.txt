@@ -1,0 +1,33 @@
+Systra Studios imagery used on the Zelantric homepage
+https://systrastudios.de/en/
+https://systrastudios.de/en/projects/
+
+Local WebP files in studies and portrait versions in hero/cards
+polar  https://systrastudios.de/projects/polar/mobile-md.webp
+trail  https://systrastudios.de/projects/neufahrzeug-ki-content-film.webp
+heidmeier  https://systrastudios.de/projects/heidmeier/detail-leistungen-md.webp
+praxis  https://systrastudios.de/projects/praxis-am-bach-naturheilkunde.webp
+automotive  https://systrastudios.de/projects/akis-fahrzeugpflege-md.webp
+anthea  https://systrastudios.de/projects/anthea.webp
+castello  https://systrastudios.de/projects/concepts/portrait/castello-md.webp
+halftime  https://systrastudios.de/projects/concepts/portrait/halftime-md.webp
+lindenhof  https://systrastudios.de/projects/concepts/portrait/lindenhof-md.webp
+pinzutu  https://systrastudios.de/projects/concepts/portrait/pinzutu-md.webp
+aviation  https://systrastudios.de/projects/private-aviation-konzept.webp
+advisory  https://systrastudios.de/projects/castello-beach-hotel-mockup-1.webp
+polago  https://systrastudios.de/projects/polago-app.webp
+singer  https://systrastudios.de/projects/singer/erfahrungen-md.webp
+hospitality  https://systrastudios.de/projects/villa-pitons-hotel-konzept.webp
+residence  https://systrastudios.de/projects/concepts/portrait/residence-md.webp
+haidar  https://systrastudios.de/projects/haidar.webp
+seventi  https://systrastudios.de/projects/seventi.webp
+refugium  https://systrastudios.de/projects/concepts/refugium-hero.webp
+confer  https://systrastudios.de/projects/confer-meeting-software-detail.webp
+kaleo  https://systrastudios.de/projects/kaleo-personal-training-macbook.webp
+calveo  https://systrastudios.de/projects/calveo.webp
+stillpoint  https://systrastudios.de/projects/stillpoint-koerperarbeit.webp
+meridian  https://systrastudios.de/projects/meridian-tcm.webp
+property  https://systrastudios.de/projects/concepts/residence-hero.webp
+flowers  https://systrastudios.de/assets/website-check-blumen-B9kM0ZmR.webp
+contact  https://systrastudios.de/assets/klebezettel-hoch-Da0tMbpc.webp
+contact-wide  https://systrastudios.de/assets/klebezettel-quer-CQMLpfje.webp

@@ -1,38 +1,40 @@
 import Image from "next/image";
-import { ArrowUp, ArrowUpRight, Flower, Gem, House, Plane, Shell, Wheat } from "lucide-react";
-import { concepts, links, principles, services, stages } from "./content";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { areas, licensing, links, services, stages } from "./content";
 import { Approach, Contact, CopyAddress, Detail, FAQ, Partners } from "./interactive";
 import { Action, Brand, Heading } from "./shared";
 
-const sectors = [
-  [Shell, "Hospitality"], [Wheat, "Retail"], [Plane, "Aviation"],
-  [House, "Real estate"], [Flower, "Wellness"], [Gem, "Design"],
-] as const;
-const statement = "We turn ideas into businesses that independent partners can run and grow. We develop the brand, define how the business works and agree with each partner on how to bring it to market.";
+const statement = "Building business frameworks. Enabling sustainable growth.";
 
 function Introduction() {
   return <>
-    <section aria-label="Sectors" className="sectors">
-      <p>Sectors we explore</p>
-      <div className="mask">
-        <div className="marquee">
-          {[0, 1, 2].map(i => <div key={i} aria-hidden={i !== 0}>
-            {sectors.map(([Icon, sector]) => <span key={sector}><Icon />{sector}</span>)}
-          </div>)}
-        </div>
+    <section id="about" className="band wrap">
+      <div className="intro">
+        <span className="eyebrow" data-reveal="">About Zelantric</span>
+        <Heading>Our areas of work</Heading>
+      </div>
+      <div className="area-grid">
+        {areas.map(({ title, text, photo, href }) => (
+          <a className="area" key={href} href={href} data-reveal="">
+            <span className="cover">
+              <Image fill unoptimized src={"/studies/" + photo + ".webp"} alt="" />
+            </span>
+            <div className="caption">
+              <h3 className="project-title">{title}</h3>
+              <span className="circle"><ArrowUpRight size={18} aria-hidden /></span>
+            </div>
+            <p>{text}</p>
+          </a>
+        ))}
       </div>
     </section>
-    <section id="about" aria-label="About Zelantric">
+    <section className="purpose" aria-label="Our purpose">
       <p className="statement" aria-label={statement}>
         {statement.split(" ").map((word, index) => <span key={index} aria-hidden>
           <span>{Array.from(word, (letter, i) => <i key={i}>{letter}</i>)}</span>{" "}
         </span>)}
       </p>
-      <div className="signature" data-reveal="">
-        <Image src="/studies/property.webp" width={56} height={56} unoptimized alt="" />
-        <Image src="/zelantric.svg" width={56} height={56} alt="" />
-        <div>Zelantric<span className="mono">United Arab Emirates</span></div>
-      </div>
+      <p data-reveal="">Our mission is to turn ideas into business opportunities through strategic advice, project development and partnerships with independent operators.</p>
     </section>
   </>;
 }
@@ -43,7 +45,7 @@ function Services() {
       <div className="intro">
         <span className="eyebrow" data-reveal="">Our services</span>
         <Heading>What we do</Heading>
-        <p data-reveal="">We help founders plan a business, protect its identity and find partners to take it into new markets.</p>
+        <p data-reveal="">We bring together business strategy, project development and operating systems to help partners launch and grow a business.</p>
       </div>
       <div className="service-grid">
         {services.map(({ icon: Icon, ...item }, i) => (
@@ -59,23 +61,23 @@ function Services() {
   </section>;
 }
 
-function Concepts() {
-  return <section id="concepts" className="band wrap">
+function Licensing() {
+  return <section id="licensing" className="band wrap">
     <div className="split">
-      <Heading>Business concepts</Heading>
-      <p data-reveal="">Four examples of how a brand and its operating model could work across different industries. These are illustrative concepts.</p>
+      <Heading>How licensing works</Heading>
+      <p data-reveal="">Zelantric owns and manages the brand IP. Each independent operator runs the business in its own market. We agree on four questions together.</p>
     </div>
     <div className="project-grid">
-      {concepts.map(item => <Detail key={item.id} {...item} concept>
-        <span className="cover"><Image fill unoptimized src={"/studies/" + item.id + ".webp"} alt="" /></span>
+      {licensing.map(({ photo, ...item }) => <Detail key={item.id} {...item} featured>
+        <span className="cover"><Image fill unoptimized src={"/studies/" + photo + ".webp"} alt="" /></span>
         <span className="caption">
-          <span><span className="mono">{item.tag}<span>Concept</span></span>
+          <span><span className="mono">{item.tag}</span>
           <span className="project-title">{item.title}</span></span>
           <span className="circle"><ArrowUpRight size={18} /></span>
         </span>
       </Detail>)}
     </div>
-    <div className="center" data-reveal=""><Action>Discuss a concept</Action></div>
+    <div className="center" data-reveal=""><Action>Discuss licensing</Action></div>
   </section>;
 }
 
@@ -83,25 +85,11 @@ export function Sections() {
   return <>
     <Introduction />
     <Services />
-    <Concepts />
-    <section className="band shade">
-      <div className="wrap">
-        <div className="intro">
-          <Heading>What makes a business repeatable?</Heading>
-          <p data-reveal="">A second location raises new questions. What stays consistent, and what should the local team decide?</p>
-        </div>
-        <div className="values">
-          {principles.map(([Icon, title, text]) =>
-            <article key={title} data-reveal="">
-              <span><Icon size={24} /></span><div><h3>{title}</h3><p>{text}</p></div>
-            </article>)}
-        </div>
-      </div>
-    </section>
+    <Licensing />
     <section id="approach" className="band wrap">
       <div>
-        <Heading>From concept to launch in five steps</Heading>
-        <p data-reveal="">We start with the people who will use the product or service. Each step brings the idea closer to a business an independent partner can operate.</p>
+        <Heading>From idea to opportunity</Heading>
+        <p data-reveal="">Our five-step approach starts with a market need. We build a plan, set out how the business will operate and bring the right partners together.</p>
         <div className="row" data-reveal=""><Action>Partner with us</Action><Action secondary href="#partners">Who we work with</Action></div>
       </div>
       <Approach />
@@ -109,7 +97,7 @@ export function Sections() {
     <section id="partners" className="band shade">
       <div className="intro">
         <Heading>Who we work with</Heading>
-        <p data-reveal="">Different partners bring different expertise to a venture.</p>
+        <p data-reveal="">We build partnerships around transparency, clear responsibilities and shared long-term value.</p>
       </div>
       <Partners />
     </section>
@@ -122,13 +110,13 @@ export function Sections() {
       <FAQ />
     </section>
     <section id="contact" className="band wrap pair">
-      <picture data-reveal="">
+      <picture className="contact-photo" data-reveal="">
         <source media="(max-width: 767px)" srcSet="/studies/contact-wide.webp" />
         <Image fill unoptimized src="/studies/contact.webp" alt="" />
       </picture>
       <div>
         <Heading>Start a conversation</Heading>
-        <p data-reveal="">Tell us about your business idea or the partnership you have in mind.</p>
+        <p data-reveal="">Whether you’re exploring a business opportunity, seeking strategic advice or interested in a partnership, we welcome the opportunity to connect.</p>
         <Contact />
       </div>
     </section>
@@ -159,7 +147,7 @@ export function Footer() {
           <a href="#contact">Partner with us <ArrowUpRight size={14} /></a>
         </div>
       </div>
-      <div className="copyright"><span>© {new Date().getFullYear()} Zelantric</span><a href="#top">Back to top <ArrowUp size={14} /></a></div>
+      <div className="copyright"><span>© 2026 Zelantric</span><a href="#top">Back to top <ArrowUp size={14} /></a></div>
     </div>
   </footer>;
 }

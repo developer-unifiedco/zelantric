@@ -5,12 +5,12 @@ import { ArrowLeft, ArrowRight, Check, Copy, Plus, X } from "lucide-react";
 import { email, partners, questions, stages } from "./content";
 import { Action, Roll } from "./shared";
 
-export function Detail({ id, title, tag, text, children, concept = false }: {
-  id: string; title: string; tag: string; text: string; children: ReactNode; concept?: boolean;
+export function Detail({ id, title, tag, text, children, featured = false }: {
+  id: string; title: string; tag: string; text: string; children: ReactNode; featured?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   return <>
-    <button id={id} className={concept ? "project" : "service"} data-reveal=""
+    <button id={id} className={featured ? "project" : "service"} data-reveal=""
       aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
       {children}
     </button>
@@ -19,7 +19,7 @@ export function Detail({ id, title, tag, text, children, concept = false }: {
     }}>
       <div className="detail">
         <div className="detail-top">
-          <span className="mono">{tag}{concept && " · Concept"}</span>
+          <span className="mono">{tag}</span>
           <button className="circle" aria-label="Close" onClick={() => dialog.current?.close()}><X size={18} /></button>
         </div>
         <h2 id={id + "-heading"}>{title}</h2>
@@ -137,7 +137,7 @@ export function Contact() {
   }}>
     <div className="fields">
       <label>Name<input required name="name" autoComplete="name" placeholder="Your name" maxLength={80} /></label>
-      <label>Email<input required name="email" type="email" autoComplete="email" placeholder="you@company.com" maxLength={160} /></label>
+      <label>Email<input required name="email" spellCheck={false} type="email" autoComplete="email" placeholder="you@company.com" maxLength={160} /></label>
     </div>
     <fieldset><legend>What are you interested in?</legend>
       <div className="chips">{["Consultancy", "Brand licensing", "Partnership", "Other"].map((subject, i) =>

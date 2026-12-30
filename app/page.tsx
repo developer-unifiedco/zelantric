@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import { LoadingScreen } from "./intro";
+import RoundedPointer from "./rounded-pointer";
 import GlassScene from "./glass-scene";
 import Header from "./hero-controls";
 import { Action } from "./shared";
@@ -10,6 +12,8 @@ export default function Home() {
   return (
     <div id="top">
       <a className="skip" href="#main">Skip to content</a>
+      <LoadingScreen />
+      <RoundedPointer />
       <Header />
       <main id="main">
         <div className="hero-track">
@@ -33,8 +37,8 @@ export default function Home() {
                   ))}
                 </h1>
                 <p>
-                  Zelantric is a UAE-based consultancy that develops business concepts,
-                  manages brand IP and structures licensing partnerships.
+                  Zelantric is a UAE-based consultancy. We develop business models,
+                  manage brand IP and license it to independent operators.
                 </p>
                 <Action href="#approach">Discover our approach</Action>
               </div>
